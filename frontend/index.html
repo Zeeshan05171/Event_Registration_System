@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub Pakistan — Discover & Register</title>
+  <meta name="description" content="Pakistan's event registration platform. Browse talks, workshops, pitch nights and conferences — register in seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════ -->
+<header class="header" id="header">
+  <div class="container hdr-inner">
+
+    <a href="#" class="logo" id="logoLink">
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="#111"/>
+        <path d="M9 13h18M9 18h11M9 23h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="27" cy="23" r="5.5" fill="#6366F1"/>
+        <path d="M25 23l1.5 1.5L29 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">EventHub <span class="logo-pk">PK</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="events">Browse Events</button>
+      <button class="nav-link nav-link--auth-only hidden" data-view="tickets">My Tickets</button>
+    </nav>
+
+    <div class="hdr-actions" id="hdrActions">
+      <!-- Filled by JS -->
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HOME VIEW
+═══════════════════════════════════════════════ -->
+<main id="viewHome">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Live · Pakistan's #1 Event Platform
+        </div>
+        <h1 class="hero-title">
+          Every great event<br>
+          <span class="hero-accent">starts with a ticket.</span>
+        </h1>
+        <p class="hero-sub">Browse AI summits, pitch nights, workshops and cultural events happening across Pakistan. Register in under 60 seconds.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-view="events">Browse Events</button>
+          <button class="btn btn-ghost btn-lg" id="heroSignUpBtn">Create Account</button>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="hstat"><span class="hstat-n" id="hs-events">—</span><span class="hstat-l">Events</span></div>
+          <div class="hstat-div"></div>
+          <div class="hstat"><span class="hstat-n" id="hs-open">—</span><span class="hstat-l">Open Now</span></div>
+          <div class="hstat-div"></div>
+          <div class="hstat"><span class="hstat-n" id="hs-users">—</span><span class="hstat-l">Registered Users</span></div>
+          <div class="hstat-div"></div>
+          <div class="hstat"><span class="hstat-n" id="hs-regs">—</span><span class="hstat-l">Seats Filled</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ticket-preview" id="heroTicket">
+          <div class="tp-header">
+            <span class="tp-brand">EventHub</span>
+            <span class="tp-no" id="tpNo">EH-0000001</span>
+          </div>
+          <div class="tp-divider"></div>
+          <div class="tp-body">
+            <div class="tp-field"><span class="tp-label">Event</span><span class="tp-val" id="tpEvent">Loading…</span></div>
+            <div class="tp-field"><span class="tp-label">Date</span><span class="tp-val" id="tpDate">—</span></div>
+            <div class="tp-field"><span class="tp-label">Venue</span><span class="tp-val" id="tpVenue">—</span></div>
+            <div class="tp-field"><span class="tp-label">Seats left</span><span class="tp-val tp-val--accent" id="tpSeats">—</span></div>
+          </div>
+          <div class="tp-divider tp-divider--dashed"></div>
+          <div class="tp-footer">
+            <div class="tp-barcode" aria-hidden="true">
+              <div class="bc-bars" id="bcBars"></div>
+            </div>
+            <span class="tp-admit">ADMIT ONE</span>
+          </div>
+        </div>
+        <div class="hero-pill pill-1">Free registration</div>
+        <div class="hero-pill pill-2">Instant ticket</div>
+        <div class="hero-pill pill-3">Cancel anytime</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Strip -->
+  <section class="cats-section">
+    <div class="container">
+      <div class="cats-header">
+        <h2 class="section-title">Browse by category</h2>
+        <button class="btn btn-ghost btn-sm" data-view="events">View all →</button>
+      </div>
+      <div class="cats-grid" id="catsGrid">
+        <div class="cat-skeleton"></div>
+        <div class="cat-skeleton"></div>
+        <div class="cat-skeleton"></div>
+        <div class="cat-skeleton"></div>
+        <div class="cat-skeleton"></div>
+        <div class="cat-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Events -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured events</h2>
+        <button class="btn btn-ghost btn-sm" data-view="events">See all events →</button>
+      </div>
+      <div class="events-grid" id="featuredGrid">
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-section">
+    <div class="container">
+      <h2 class="section-title center">How it works</h2>
+      <p class="section-sub center">Three steps from discovery to your ticket</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <div class="step-num">01</div>
+          <h3>Discover</h3>
+          <p>Browse events by category, city, or keyword. Filter for free events, online sessions, or upcoming highlights.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="step-num">02</div>
+          <h3>Register</h3>
+          <p>Create your free account. Click Register on any event. Your seat is reserved and a ticket number is generated instantly.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          </div>
+          <div class="step-num">03</div>
+          <h3>Attend</h3>
+          <p>Find all your tickets under My Tickets. Cancel free of charge before the event starts if plans change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     EVENTS VIEW
+═══════════════════════════════════════════════ -->
+<main id="viewEvents" class="hidden">
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">All Events</h1>
+      <p class="page-sub">Find your next experience across Pakistan</p>
+    </div>
+  </div>
+
+  <div class="container events-layout">
+    <!-- Sidebar filters -->
+    <aside class="filters-sidebar" id="filtersSidebar">
+      <div class="filters-head">
+        <span class="filters-title">Filters</span>
+        <button class="btn-text" id="clearAllFilters">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Search</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Event title, venue…" class="filter-input" />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Category</label>
+        <div class="filter-chips" id="categoryChips">
+          <button class="chip chip-active" data-cat="">All</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Status</label>
+        <select id="statusFilter" class="filter-select">
+          <option value="">Any status</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Options</label>
+        <label class="toggle-label">
+          <div class="toggle-wrap">
+            <input type="checkbox" id="freeFilter" class="toggle-input">
+            <span class="toggle-track"></span>
+          </div>
+          Free events only
+        </label>
+        <label class="toggle-label" style="margin-top:10px">
+          <div class="toggle-wrap">
+            <input type="checkbox" id="onlineFilter" class="toggle-input">
+            <span class="toggle-track"></span>
+          </div>
+          Online events only
+        </label>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Sort by</label>
+        <select id="sortFilter" class="filter-select">
+          <option value="start_datetime">Date (soonest)</option>
+          <option value="-start_datetime">Date (latest)</option>
+          <option value="ticket_price">Price (low–high)</option>
+          <option value="-ticket_price">Price (high–low)</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Event results -->
+    <div class="events-results">
+      <div class="results-bar">
+        <span class="results-count" id="resultsCount">— events</span>
+        <button class="btn btn-ghost btn-sm filter-toggle-btn" id="mobileFilterBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filters
+        </button>
+      </div>
+
+      <div class="events-grid" id="eventsGrid"></div>
+      <div class="spinner-wrap hidden" id="eventsSpinner">
+        <div class="spinner"></div>
+        <span>Loading events…</span>
+      </div>
+      <div class="empty-state hidden" id="eventsEmpty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <h3>No events match your filters</h3>
+        <p>Try adjusting your search or <button class="btn-inline" id="clearFiltersInline">clear all filters</button></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     MY TICKETS VIEW
+═══════════════════════════════════════════════ -->
+<main id="viewTickets" class="hidden">
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">My Tickets</h1>
+      <p class="page-sub">All your registrations in one place</p>
+    </div>
+  </div>
+  <div class="container tickets-layout">
+    <div class="tickets-sidebar">
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar" id="profileAvatar">Z</div>
+        <div class="profile-name" id="profileName">Zeeshan Ali</div>
+        <div class="profile-email" id="profileEmail">zeeshan@student.com</div>
+        <div class="profile-stats">
+          <div class="ps"><span class="ps-n" id="psConfirmed">0</span><span class="ps-l">Active</span></div>
+          <div class="ps"><span class="ps-n" id="psTotal">0</span><span class="ps-l">Total</span></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block" data-view="events" style="margin-top:14px">Browse more events →</button>
+    </div>
+    <div class="tickets-list" id="ticketsList">
+      <div class="spinner-wrap"><div class="spinner"></div><span>Loading…</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════════ -->
+
+<!-- Auth Modal -->
+<div class="modal-overlay hidden" id="authOverlay">
+  <div class="modal modal-sm" id="authModal">
+    <button class="modal-close-x" data-close="authOverlay">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-logo">
+      <svg viewBox="0 0 36 36" fill="none" style="width:36px;height:36px"><rect width="36" height="36" rx="10" fill="#111"/><path d="M9 13h18M9 18h11M9 23h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="23" r="5.5" fill="#6366F1"/><path d="M25 23l1.5 1.5L29 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="tab-row">
+      <button class="tab active" data-tab="login">Sign in</button>
+      <button class="tab" data-tab="register">Create account</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form" novalidate>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" id="loginUsername" class="form-input" placeholder="e.g. zeeshan" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" autocomplete="current-password" />
+          <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="form-error hidden" id="loginError"></div>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+      <p class="auth-hint">Demo — <code>zeeshan / pass1234</code> &nbsp;·&nbsp; Admin — <code>admin / admin123</code></p>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form hidden" novalidate>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">First name</label>
+          <input type="text" id="regFirstName" class="form-input" placeholder="Ali" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last name</label>
+          <input type="text" id="regLastName" class="form-input" placeholder="Khan" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Username <span class="req">*</span></label>
+        <input type="text" id="regUsername" class="form-input" placeholder="alikhan" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email <span class="req">*</span></label>
+        <input type="email" id="regEmail" class="form-input" placeholder="ali@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="password" id="regPassword" class="form-input" placeholder="Min. 6 characters" autocomplete="new-password" />
+          <button type="button" class="pw-toggle" data-target="regPassword" aria-label="Show password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm password <span class="req">*</span></label>
+        <input type="password" id="regPassword2" class="form-input" placeholder="Repeat password" autocomplete="new-password" />
+      </div>
+      <div class="form-error hidden" id="registerError"></div>
+      <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- Event Detail Modal -->
+<div class="modal-overlay hidden" id="detailOverlay">
+  <div class="modal modal-lg" id="detailModal">
+    <button class="modal-close-x" data-close="detailOverlay">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="detailContent"><!-- filled by JS --></div>
+  </div>
+</div>
+
+<!-- Create Event Modal -->
+<div class="modal-overlay hidden" id="createOverlay">
+  <div class="modal modal-lg" id="createModal">
+    <button class="modal-close-x" data-close="createOverlay">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-head">
+      <h2>List a new event</h2>
+      <p>Fill in the details below. Your event goes live immediately.</p>
+    </div>
+    <form id="createForm" class="create-form" novalidate>
+      <div class="form-section-label">Event details</div>
+      <div class="form-group">
+        <label class="form-label">Title <span class="req">*</span></label>
+        <input type="text" id="ceTitle" class="form-input" placeholder="e.g. AI Workshop — Karachi 2025" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description <span class="req">*</span></label>
+        <textarea id="ceDesc" class="form-input form-textarea" rows="4" placeholder="What will happen? Who should attend? What to bring?"></textarea>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="ceCategory" class="form-input form-select"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ticket price (PKR)</label>
+          <input type="number" id="cePrice" class="form-input" value="0" min="0" />
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Venue / Location <span class="req">*</span></label>
+          <input type="text" id="ceVenue" class="form-input" placeholder="Hall name, address, or 'Online'" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input type="text" id="ceCity" class="form-input" placeholder="Islamabad" value="Islamabad" />
+        </div>
+      </div>
+      <div class="form-section-label">Schedule</div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Start date & time <span class="req">*</span></label>
+          <input type="datetime-local" id="ceStart" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">End date & time</label>
+          <input type="datetime-local" id="ceEnd" class="form-input" />
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Registration deadline <span class="req">*</span></label>
+          <input type="datetime-local" id="ceDeadline" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Capacity (seats)</label>
+          <input type="number" id="ceCapacity" class="form-input" value="100" min="1" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tags <span class="form-hint-text">(comma-separated)</span></label>
+        <input type="text" id="ceTags" class="form-input" placeholder="AI, Workshop, Beginner-friendly" />
+      </div>
+      <label class="toggle-label">
+        <div class="toggle-wrap">
+          <input type="checkbox" id="ceOnline" class="toggle-input">
+          <span class="toggle-track"></span>
+        </div>
+        This is an online event
+      </label>
+      <div class="form-error hidden" id="createError"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close="createOverlay">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="createBtn">List event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast hidden" id="toast">
+  <div class="toast-icon" id="toastIcon"></div>
+  <div class="toast-body">
+    <div class="toast-title" id="toastTitle"></div>
+    <div class="toast-msg" id="toastMsg"></div>
+  </div>
+  <button class="toast-close" id="toastClose">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
